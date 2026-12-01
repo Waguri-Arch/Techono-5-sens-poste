@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🇫🇷 Fiche de Révision & Quiz Histoire : De la Révolution française à la Ve République 🏛️</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Polices Google Fonts Inter & Fredoka -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Fond sombre profond reposant pour les yeux */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090d16;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(30, 58, 138, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(136, 19, 55, 0.14) 0%, transparent 45%);
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-title {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Barre de défilement sombre discrète */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Animation fluide pour l'encadré spoiler sombre */
+    .spoiler-box {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* État masqué : noir profond avec bordure lumineuse subtile */
+    .spoiler-hidden {
+      background: linear-gradient(135deg, #05080f 0%, #0f172a 100%);
+      color: #94a3b8;
+      border: 1.5px solid #334155;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+    .spoiler-hidden:hover {
+      border-color: #60a5fa;
+      color: #f8fafc;
+      background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+      transform: translateY(-1px);
+    }
+
+    /* État révélé : fond bleu nuit doux très lisible */
+    .spoiler-revealed {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.28) 0%, rgba(15, 23, 42, 0.95) 100%);
+      color: #f1f5f9;
+      border: 1.5px solid #3b82f6;
+      box-shadow: 0 6px 20px -4px rgba(37, 99, 235, 0.22);
+      user-select: text;
+    }
+
+    /* Transition douce des onglets */
+    .tab-panel {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased pb-16 selection:bg-blue-500/30 selection:text-blue-200">
+
+  <!-- ========================================================= -->
+  <!-- EN-TÊTE STICKY COMPACT & ÉLÉGANT (NE CACHE RIEN AU SCROLL) -->
+  <!-- ========================================================= -->
+  <header id="main-header" class="sticky top-0 z-40 bg-[#0d1322]/90 backdrop-blur-xl border-b border-slate-800/90 shadow-xl shadow-black/40">
+    <div class="max-w-5xl mx-auto px-4 py-3 sm:py-3.5">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Titre -->
+        <div class="min-w-0">
+          <div class="hidden sm:inline-flex items-center gap-2 text-[11px] font-semibold tracking-wider uppercase text-blue-400 mb-0.5">
+            <span>📜 Histoire</span>
+            <span>•</span>
+            <span>L'affirmation démocratique</span>
+          </div>
+          <h1 class="text-base sm:text-xl md:text-2xl font-bold text-slate-100 truncate">
+            🇫🇷 De la Révolution à la Ve République 🏛️
+          </h1>
+        </div>
+
+        <!-- Badge Progression -->
+        <div class="shrink-0 bg-slate-900/90 border border-slate-700/80 rounded-2xl px-3 py-1.5 sm:px-4 sm:py-2 flex items-center gap-2.5">
+          <span class="text-lg sm:text-xl">🏆</span>
+          <div>
+            <div class="hidden sm:block text-[11px] text-slate-400 font-medium leading-none mb-0.5">Progression</div>
+            <div class="text-xs sm:text-sm font-bold text-emerald-400 leading-none" id="header-score">0 / 24 retenues ✅</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barre de navigation à 2 onglets -->
+      <nav class="grid grid-cols-2 gap-2.5 mt-3" role="tablist" aria-label="Navigation principale">
+        <button
+          id="tab-btn-cours"
+          type="button"
+          onclick="switchTab('cours')"
+          class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-blue-600 text-white shadow-lg shadow-blue-600/25 border border-blue-500"
+          aria-selected="true"
+        >
+          <span>📖</span>
+          <span>Fiche de Révision</span>
+        </button>
+        <button
+          id="tab-btn-quiz"
+          type="button"
+          onclick="switchTab('quiz')"
+          class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-slate-900/90 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700/80"
+          aria-selected="false"
+        >
+          <span>🧠</span>
+          <span>Quiz & Questions (24)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- CONTENEUR PRINCIPAL                                       -->
+  <!-- ========================================================= -->
+  <main class="max-w-5xl mx-auto px-4 pt-6 sm:pt-8">
+
+    <!-- ========================================================= -->
+    <!-- ONGLET 1 : FICHE DE RÉVISION COMPLÈTE                     -->
+    <!-- ========================================================= -->
+    <section id="panel-cours" class="tab-panel space-y-7">
+
+      <!-- Bandeau d'introduction -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-100 flex items-center gap-2">
+            <span>🌙</span>
+            <span>Ton cours d'Histoire complet — Mode Nuit</span>
+          </h2>
+          <p class="text-sm text-slate-400">
+            Relis chaque partie à ton rythme, puis passe sur l'onglet <strong class="text-blue-400">🧠 Quiz & Questions</strong> pour t'entraîner avec les réponses masquées.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="switchTab('quiz')"
+          class="shrink-0 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold px-5 py-3 rounded-2xl shadow-lg shadow-blue-950/50 transition transform hover:scale-[1.02] text-xs sm:text-sm"
+        >
+          Lancer le Quiz (24 questions) 🚀
+        </button>
+      </div>
+
+      <!-- CHAPITRE I : LA LENTE INSTALLATION DE LA RÉPUBLIQUE -->
+      <article class="bg-slate-900/80 border border-slate-800 rounded-3xl shadow-xl overflow-hidden">
+        <div class="bg-gradient-to-r from-blue-950 via-indigo-950 to-slate-900 border-b border-blue-900/50 px-6 py-4">
+          <h2 class="text-lg sm:text-2xl font-bold text-blue-200 flex items-center gap-2.5">
+            <span>⏳</span>
+            <span>I. La lente installation de la République (1789 à la Ve République)</span>
+          </h2>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-6">
+          <!-- Trois grands temps -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-slate-950/70 border border-blue-900/50 rounded-2xl p-4">
+              <div class="font-bold text-blue-400 mb-1.5 text-sm sm:text-base">a) La Révolution de 1789</div>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Acte de naissance de la démocratie : fin de la <strong class="text-slate-100">monarchie absolue de droit divin</strong> et de l'Ancien Régime. <strong class="text-slate-100">Abolition des privilèges</strong> et <strong class="text-slate-100">DDHC</strong> (nouveaux droits, les sujets deviennent des citoyens). Le Consulat puis le <strong class="text-slate-100">Premier Empire (1804-1815)</strong> de Napoléon Bonaparte mettent fin à la Révolution.
+              </p>
+            </div>
+
+            <div class="bg-slate-950/70 border border-amber-900/50 rounded-2xl p-4">
+              <div class="font-bold text-amber-400 mb-1.5 text-sm sm:text-base">b) Du Premier Empire à la IIIe République</div>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Alternance de régimes autoritaires (Restauration, Monarchie de Juillet) qui conservent les acquis de liberté et d'égalité. La <strong class="text-slate-100">IIe République (1848-1852)</strong> instaure le <strong class="text-slate-100">suffrage universel masculin</strong>, mais laisse place au <strong class="text-slate-100">Second Empire (1852-1870)</strong> de Napoléon III.
+              </p>
+            </div>
+
+            <div class="bg-slate-950/70 border border-rose-900/50 rounded-2xl p-4">
+              <div class="font-bold text-rose-400 mb-1.5 text-sm sm:text-base">c) La victoire de la République</div>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                La <strong class="text-slate-100">IIIe République (1870-1940)</strong> restaure la démocratie, étend les libertés et instaure la laïcité. Le <strong class="text-slate-100">régime de Vichy (1940-1944)</strong> du maréchal Pétain supprime les valeurs républicaines, mais s'effondre à la Libération. La <strong class="text-slate-100">IVe (1946-1958)</strong> puis la <strong class="text-slate-100">Ve République (depuis 1958)</strong> réaffirment la démocratie.
+              </p>
+            </div>
+          </div>
+
+          <!-- Frise chronologique complète -->
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-blue-300 mb-3 flex items-center gap-2">
+              <span>🧭</span>
+              <span>Frise chronologique des régimes politiques en France</span>
+            </h3>
+
+            <div class="relative border-l-2 border-blue-500/50 ml-2.5 sm:ml-3 space-y-2.5 pl-5 py-1">
+              <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <div>
+                  <span class="font-bold text-slate-200">👑 Monarchie absolue</span>
+                  <span class="text-xs sm:text-sm text-slate-400 block sm:inline sm:ml-2">— Ancien Régime de droit divin, société d'ordres et privilèges.</span>
+                </div>
+                <span class="text-xs font-bold bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full self-start sm:self-auto shrink-0">Avant 1789</span>
+              </div>
+
+              <div class="bg-amber-950/30 border border-amber-800/50 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <div>
+                  <span class="font-bold text-amber-300">🔥 Révolution française</span>
+                  <span class="text-xs sm:text-sm text-slate-300 block sm:inline sm:ml-2">— Abolition des privilèges et Déclaration des Droits de l'Homme et du Citoyen (DDHC).</span>
+                </div>
+                <span class="text-xs font-bold bg-amber-900/60 text-amber-200 px-2.5 py-1 rounded-full self-start sm:self-auto shrink-0">1789</span>
+              </div>
+
+              <div class="bg-blue-950/30 border border-blue-800/50 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <div>
+                  <span class="font-bold text-blue-300">🔵 Ire République</span>
+                  <span class="text-xs sm:text-sm text-slate-300 block sm:inline sm:ml-2">— Première expérience républicaine en France (suivie du Consulat en 1799).</span>
+                </div>
+                <span class="text-xs font-bold bg-blue-900/60 text-blue-200 px-2.5 py-1 rounded-full self-start sm:self-auto shrink-0">1792 – 1804</span>
+              </div>
+
+              <div class="bg-purple-950/30 border border-purple-800/50 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <div>
+                  <span class="font-bold text-purple-300">🦅 Premier Empire</span>
+                  <span class="text-xs sm:text-sm text-slate-300 block sm:inline sm:ml-2">— Régime autoritaire dirigé par Napoléon Bonaparte (Napoléon Ier).</span>
+                </div>
+                <span class="text-xs font-bold bg-purple-900/60 text-purple-200 px-2.5 py-1 rounded-full self-start sm:self-auto shrink-0">1804 – 1815</span>
+              </div>
+
+              <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <div>
+                  <span class="font-bold text-slate-200">⚜️ Restauration puis Monarchie de Juillet</span>
+                  <span class="text-xs sm:text-sm text-slate-400 block sm:inline sm:ml-2">— Retour des rois (Louis XVIII, Charles X, puis Louis-Philippe de 1830 à 1848).</span>
+                </div>
+                <span class="text-xs font-bold bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full self-start sm:self-auto shrink-0">1815 – 1848</span>
+              </div>
+
+              <div class="bg-blue-950/30 border border-blue-800/50 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <div>
+                  <span class="font-bold text-blue-300">🔵 IIe République</span>
+                  <span class="text-xs sm:text-sm text-slate-300 block sm:inline sm:ml-2">— Adoption du suffrage universel masculin (1848) et abolition de l'esclavage.</span>
+                </div>
+                <span class="text-xs font-bold bg-blue-900/60 text-blue-200 px-2.5 py-1 rounded-full self-start sm:self-auto shrink-0">1848 – 1852</span>
+              </div>
+
+              <div class="bg-purple-950/30 border border-purple-800/50 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <div>
+                  <span class="font-bold text-purple-300">🦅 Second Empire</span>
+                  <span class="text-xs sm:text-sm text-slate-300 block sm:inline sm:ml-2">— Régime autoritaire de Louis-Napoléon Bonaparte (Napoléon III).</span>
+                </div>
+                <span class="text-xs font-bold bg-purple-900/60 text-purple-200 px-2.5 py-1 rounded-full self-start sm:self-auto shrink-0">1852 – 1870</span>
+              </div>
+
+              <div class="bg-blue-950/30 border border-blue-800/50 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <div>
+                  <span class="font-bold text-blue-300">🔵 IIIe République</span>
+                  <span class="text-xs sm:text-sm text-slate-300 block sm:inline sm:ml-2">— Enracinement durable de la démocratie, grandes lois républicaines (presse, école, laïcité).</span>
+                </div>
+                <span class="text-xs font-bold bg-blue-900/60 text-blue-200 px-2.5 py-1 rounded-full self-start sm:self-auto shrink-0">1870 – 1940</span>
+              </div>
+
+              <div class="bg-rose-950/35 border border-rose-800/60 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <div>
+                  <span class="font-bold text-rose-300">⚠️ Régime de Vichy</span>
+                  <span class="text-xs sm:text-sm text-slate-300 block sm:inline sm:ml-2">— Dictature du maréchal Pétain pendant l'Occupation : remise en cause des valeurs républicaines.</span>
+                </div>
+                <span class="text-xs font-bold bg-rose-900/70 text-rose-200 px-2.5 py-1 rounded-full self-start sm:self-auto shrink-0">1940 – 1944</span>
+              </div>
+
+              <div class="bg-emerald-950/30 border border-emerald-800/50 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <div>
+                  <span class="font-bold text-emerald-300">🕊️ GPRF (Gouvernement Provisoire de la République Française)</span>
+                  <span class="text-xs sm:text-sm text-slate-300 block sm:inline sm:ml-2">— Rétablit la République à la Libération ; droit de vote des femmes (1944).</span>
+                </div>
+                <span class="text-xs font-bold bg-emerald-900/60 text-emerald-200 px-2.5 py-1 rounded-full self-start sm:self-auto shrink-0">1944 – 1946</span>
+              </div>
+
+              <div class="bg-blue-950/30 border border-blue-800/50 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <div>
+                  <span class="font-bold text-blue-300">🔵 IVe République</span>
+                  <span class="text-xs sm:text-sm text-slate-300 block sm:inline sm:ml-2">— Régime parlementaire marqué par une forte instabilité gouvernementale et la guerre d'Algérie.</span>
+                </div>
+                <span class="text-xs font-bold bg-blue-900/60 text-blue-200 px-2.5 py-1 rounded-full self-start sm:self-auto shrink-0">1946 – 1958</span>
+              </div>
+
+              <div class="bg-indigo-950/50 border border-indigo-500/60 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <div>
+                  <span class="font-bold text-indigo-200">🇫🇷 Ve République</span>
+                  <span class="text-xs sm:text-sm text-indigo-300 block sm:inline sm:ml-2">— Fondée par le Général de Gaulle en 1958 ; renforce le pouvoir du Président de la République.</span>
+                </div>
+                <span class="text-xs font-bold bg-indigo-600 text-white px-2.5 py-1 rounded-full self-start sm:self-auto shrink-0">Depuis 1958</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPITRE II : LES VALEURS, PRINCIPES, SYMBOLES & LA IIIe RÉPUBLIQUE -->
+      <article class="bg-slate-900/80 border border-slate-800 rounded-3xl shadow-xl overflow-hidden">
+        <div class="bg-gradient-to-r from-rose-950 via-pink-950 to-slate-900 border-b border-rose-900/50 px-6 py-4">
+          <h2 class="text-lg sm:text-2xl font-bold text-rose-200 flex items-center gap-2.5">
+            <span>🗽</span>
+            <span>II. Valeurs, principes, symboles & enracinement de la République</span>
+          </h2>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-6">
+          <!-- 1. Définitions clés -->
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-rose-300 mb-3 flex items-center gap-2">
+              <span>📌</span>
+              <span>1) Les 3 définitions clés à connaître par cœur</span>
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="bg-slate-950/80 border-l-4 border-blue-500 border-y border-r border-slate-800 p-4 rounded-r-2xl">
+                <div class="font-bold text-blue-400 mb-1">⚖️ Un principe</div>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Fonctionnement commun qui permet à un groupe de vivre en société et d'appliquer certaines valeurs.
+                </p>
+              </div>
+              <div class="bg-slate-950/80 border-l-4 border-amber-500 border-y border-r border-slate-800 p-4 rounded-r-2xl">
+                <div class="font-bold text-amber-400 mb-1">🎭 Un symbole</div>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Représentation (image, objet, personnage) qui évoque des moments importants de l'histoire de la Nation.
+                </p>
+              </div>
+              <div class="bg-slate-950/80 border-l-4 border-rose-500 border-y border-r border-slate-800 p-4 rounded-r-2xl">
+                <div class="font-bold text-rose-400 mb-1">❤️ Une valeur</div>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Idéal, objectif commun qu'un peuple se donne à atteindre (le ciment de la Nation).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Valeurs, Principes et Symboles -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+              <div class="font-bold text-slate-100 mb-2 flex items-center gap-2">
+                <span>✨</span> Les 3 Valeurs (la Devise)
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-blue-600/90 text-white font-bold text-xs px-3 py-1.5 rounded-xl">Liberté</span>
+                <span class="bg-slate-200 text-slate-900 font-bold text-xs px-3 py-1.5 rounded-xl">Égalité</span>
+                <span class="bg-rose-600/90 text-white font-bold text-xs px-3 py-1.5 rounded-xl">Fraternité</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-950/80 border border-indigo-900/50 rounded-2xl p-4">
+              <div class="font-bold text-indigo-300 mb-1 flex items-center gap-2">
+                <span>📜</span> Les 4 Principes (Article 1er)
+              </div>
+              <p class="text-xs text-slate-400 mb-2.5">« La République française est… »</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="bg-indigo-950 border border-indigo-700 text-indigo-200 font-semibold text-xs px-2.5 py-1 rounded-lg">Indivisible</span>
+                <span class="bg-indigo-950 border border-indigo-700 text-indigo-200 font-semibold text-xs px-2.5 py-1 rounded-lg">Laïque</span>
+                <span class="bg-indigo-950 border border-indigo-700 text-indigo-200 font-semibold text-xs px-2.5 py-1 rounded-lg">Démocratique</span>
+                <span class="bg-indigo-950 border border-indigo-700 text-indigo-200 font-semibold text-xs px-2.5 py-1 rounded-lg">Sociale</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-950/80 border border-amber-900/50 rounded-2xl p-4">
+              <div class="font-bold text-amber-300 mb-2 flex items-center gap-2">
+                <span>🇫🇷</span> Les 7 Symboles de la République
+              </div>
+              <ul class="text-xs sm:text-sm text-slate-300 grid grid-cols-2 gap-1.5 font-medium">
+                <li>• La devise</li>
+                <li>• Le drapeau tricolore</li>
+                <li>• La Marianne</li>
+                <li>• Le coq</li>
+                <li>• La Marseillaise</li>
+                <li>• La fête nationale (14 juillet)</li>
+                <li class="col-span-2">• Le sceau de la République</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 2. L'enracinement de la démocratie sous la IIIe République -->
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5 space-y-4">
+            <h3 class="text-base sm:text-lg font-bold text-slate-100 flex items-center gap-2">
+              <span>🏫</span>
+              <span>2) L'enracinement de la démocratie sous la IIIe République (1870-1940)</span>
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Proclamée en <strong class="text-white">1870</strong> dans un contexte difficile (guerre et défaite contre la Prusse, fin du Second Empire de Napoléon III), la IIIe République s'impose dans la durée grâce à de grandes lois démocratiques :
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-slate-900 rounded-xl p-3.5 border border-slate-800">
+                <div class="font-bold text-blue-400 text-sm">📰 Loi du 29 juillet 1881</div>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">Instauration de la <strong class="text-white">liberté de la presse</strong> (et liberté de réunion).</p>
+              </div>
+              <div class="bg-slate-900 rounded-xl p-3.5 border border-slate-800">
+                <div class="font-bold text-blue-400 text-sm">🗳️ Suffrage universel masculin</div>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">Les citoyens élisent leurs représentants (maires, députés…).</p>
+              </div>
+              <div class="bg-slate-900 rounded-xl p-3.5 border border-slate-800">
+                <div class="font-bold text-emerald-400 text-sm">🎒 Loi Jules Ferry (28 mars 1882)</div>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">École <strong class="text-white">gratuite, laïque et obligatoire</strong> pour les enfants de 6 à 13 ans.</p>
+              </div>
+              <div class="bg-slate-900 rounded-xl p-3.5 border border-slate-800">
+                <div class="font-bold text-purple-400 text-sm">🕊️ Loi de 1905</div>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1"><strong class="text-white">Séparation de l'Église et de l'État</strong> (garantit la liberté de conscience).</p>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-rose-300 bg-rose-950/35 border border-rose-800/50 rounded-xl p-3">
+              ⚠️ <strong class="text-rose-200">Fin du régime :</strong> Ces idéaux sont remis en cause par la défaite de <strong class="text-white">1940</strong> et la chute de la IIIe République au profit du <strong class="text-white">régime de Vichy</strong> (régime autoritaire dirigé par le maréchal Pétain).
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPITRE III : LE FONCTIONNEMENT DE LA Ve RÉPUBLIQUE -->
+      <article class="bg-slate-900/80 border border-slate-800 rounded-3xl shadow-xl overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-950 via-purple-950 to-slate-900 border-b border-indigo-900/50 px-6 py-4">
+          <h2 class="text-lg sm:text-2xl font-bold text-indigo-200 flex items-center gap-2.5">
+            <span>🏛️</span>
+            <span>III. Le fonctionnement de la Ve République (depuis 1958)</span>
+          </h2>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-6">
+          <!-- 1. Mise en place -->
+          <div class="bg-indigo-950/30 border-l-4 border-indigo-500 border-y border-r border-indigo-900/40 p-4 rounded-r-2xl space-y-2">
+            <h3 class="font-bold text-indigo-300 text-base sm:text-lg">1) La mise en place de la Ve République (1958)</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              La Ve République succède à la IVe en <strong class="text-white">1958</strong> (c'est une <strong class="text-white">évolution</strong> des valeurs républicaines, pas une cassure). Elle naît d'une grave crise : la <strong class="text-white">guerre d'Algérie</strong> (depuis 1954) que les gouvernements instables de la IVe République n'arrivent pas à résoudre.
+            </p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Les autorités font appel au <strong class="text-white">Général de Gaulle</strong>, investi le <strong class="text-white">1er juin 1958</strong>, qui fonde la Ve République où le rôle du Président est renforcé. À partir de <strong class="text-white">1962</strong>, le Président est élu au <strong class="text-white">suffrage universel direct</strong>.
+            </p>
+          </div>
+
+          <!-- 2. Séparation des pouvoirs -->
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-indigo-300 mb-3 flex items-center gap-2">
+              <span>⚖️</span>
+              <span>2) Le fonctionnement : un régime démocratique avec un Président fort</span>
+            </h3>
+            <p class="text-sm text-slate-300 mb-4 leading-relaxed">
+              Dans la Ve République, le <strong class="text-white">peuple est souverain</strong> et la <strong class="text-white">séparation des pouvoirs</strong> est au cœur des institutions, mais le Président de la République dispose de pouvoirs très importants :
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Pouvoir exécutif -->
+              <div class="bg-slate-950/80 border border-blue-800/50 rounded-2xl p-5 space-y-2.5">
+                <div class="flex items-center gap-2 font-bold text-blue-300 text-base sm:text-lg">
+                  <span>👔</span>
+                  <span>Pouvoir Exécutif (Président & Gouvernement)</span>
+                </div>
+                <ul class="text-sm text-slate-300 space-y-2 leading-relaxed">
+                  <li>• <strong class="text-white">Élection :</strong> élu au suffrage universel direct pour <strong class="text-blue-300">5 ans (quinquennat)</strong> depuis 2000 (7 ans / septennat auparavant).</li>
+                  <li>• <strong class="text-white">Gouvernement :</strong> nomme le <strong class="text-blue-300">Premier ministre</strong> et les ministres, et préside le Conseil des ministres.</li>
+                  <li>• <strong class="text-white">Armées :</strong> il est le <strong class="text-blue-300">chef des armées</strong>.</li>
+                  <li>• <strong class="text-white">Pouvoirs propres :</strong> peut <strong class="text-blue-300">dissoudre l'Assemblée nationale</strong>, organiser un <strong class="text-blue-300">référendum</strong>, user du <strong class="text-blue-300">droit de grâce</strong> et décréter les <strong class="text-blue-300">pouvoirs exceptionnels</strong> en cas de crise grave (état d'urgence).</li>
+                </ul>
+              </div>
+
+              <!-- Pouvoir législatif -->
+              <div class="bg-slate-950/80 border border-rose-800/50 rounded-2xl p-5 space-y-2.5">
+                <div class="flex items-center gap-2 font-bold text-rose-300 text-base sm:text-lg">
+                  <span>🏛️</span>
+                  <span>Pouvoir Législatif (Le Parlement)</span>
+                </div>
+                <ul class="text-sm text-slate-300 space-y-2 leading-relaxed">
+                  <li>• <strong class="text-white">Composition :</strong> incarné par les <strong class="text-rose-300">députés</strong> (Assemblée nationale) et les <strong class="text-rose-300">sénateurs</strong> (Sénat).</li>
+                  <li>• <strong class="text-white">Assemblée nationale :</strong> composée de <strong class="text-rose-300">577 députés</strong> élus pour <strong class="text-rose-300">5 ans</strong> au suffrage universel direct lors des <strong class="text-rose-300">élections législatives</strong>.</li>
+                  <li>• <strong class="text-white">Missions :</strong> voter les lois, évaluer les politiques publiques et <strong class="text-rose-300">contrôler l'action du gouvernement</strong>.</li>
+                  <li>• <strong class="text-white">Contre-pouvoir :</strong> l'Assemblée nationale peut <strong class="text-rose-300">renverser le gouvernement</strong> en votant une <strong class="text-rose-300">motion de censure</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPITRE IV : LES DATES PRINCIPALES À RETENIR -->
+      <article class="bg-slate-900/80 border border-slate-800 rounded-3xl shadow-xl overflow-hidden">
+        <div class="bg-gradient-to-r from-amber-950 via-orange-950 to-slate-900 border-b border-amber-900/50 px-6 py-4">
+          <h2 class="text-lg sm:text-2xl font-bold text-amber-200 flex items-center gap-2.5">
+            <span>📅</span>
+            <span>IV. Les 9 dates principales à retenir absolument</span>
+          </h2>
+        </div>
+
+        <div class="p-5 sm:p-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div class="bg-slate-950/80 border border-amber-800/40 rounded-2xl p-4">
+              <div class="text-lg font-extrabold text-amber-400">1789</div>
+              <p class="text-sm text-slate-300 mt-1">Déclaration des Droits de l'Homme et du Citoyen (DDHC) et abolition des privilèges.</p>
+            </div>
+
+            <div class="bg-slate-950/80 border border-blue-800/40 rounded-2xl p-4">
+              <div class="text-lg font-extrabold text-blue-400">1848</div>
+              <p class="text-sm text-slate-300 mt-1">Adoption du <strong class="text-white">suffrage universel masculin</strong> sous la IIe République.</p>
+            </div>
+
+            <div class="bg-slate-950/80 border border-sky-800/40 rounded-2xl p-4">
+              <div class="text-lg font-extrabold text-sky-400">1881 – 1882</div>
+              <p class="text-sm text-slate-300 mt-1">Loi sur la <strong class="text-white">liberté de la presse</strong> et de réunion (1881).</p>
+            </div>
+
+            <div class="bg-slate-950/80 border border-emerald-800/40 rounded-2xl p-4">
+              <div class="text-lg font-extrabold text-emerald-400">1882</div>
+              <p class="text-sm text-slate-300 mt-1">Lois <strong class="text-white">Jules Ferry</strong> : école gratuite, laïque et obligatoire.</p>
+            </div>
+
+            <div class="bg-slate-950/80 border border-purple-800/40 rounded-2xl p-4">
+              <div class="text-lg font-extrabold text-purple-400">1905</div>
+              <p class="text-sm text-slate-300 mt-1">Loi de <strong class="text-white">séparation de l'Église et de l'État</strong>.</p>
+            </div>
+
+            <div class="bg-slate-950/80 border border-teal-800/40 rounded-2xl p-4">
+              <div class="text-lg font-extrabold text-teal-400">1936</div>
+              <p class="text-sm text-slate-300 mt-1">Création des <strong class="text-white">congés payés</strong>.</p>
+            </div>
+
+            <div class="bg-slate-950/80 border border-rose-800/40 rounded-2xl p-4">
+              <div class="text-lg font-extrabold text-rose-400">1940</div>
+              <p class="text-sm text-slate-300 mt-1">Effondrement de la <strong class="text-white">IIIe République</strong> et début du régime de Vichy.</p>
+            </div>
+
+            <div class="bg-slate-950/80 border border-pink-800/40 rounded-2xl p-4">
+              <div class="text-lg font-extrabold text-pink-400">1944</div>
+              <p class="text-sm text-slate-300 mt-1"><strong class="text-white">Droit de vote des femmes</strong> (accordé par le GPRF).</p>
+            </div>
+
+            <div class="bg-slate-950/80 border border-indigo-800/40 rounded-2xl p-4">
+              <div class="text-lg font-extrabold text-indigo-400">1958 & 1962</div>
+              <p class="text-sm text-slate-300 mt-1"><strong class="text-white">1958 :</strong> Constitution de la Ve République.<br><strong class="text-white">1962 :</strong> Élection du Président au suffrage universel direct.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ONGLET 2 : QUIZ INTERACTIF (24 QUESTIONS À RÉPONSES NOIRES) -->
+    <!-- ========================================================= -->
+    <section id="panel-quiz" class="tab-panel hidden space-y-6">
+
+      <!-- Tableau de bord & Contrôles du Quiz -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-100 flex items-center gap-2">
+              <span>🧠</span>
+              <span>Quiz d'entraînement — 24 Questions</span>
+            </h2>
+            <p class="text-sm text-slate-400 mt-1">
+              Cherche la réponse dans ta tête, puis <strong class="text-blue-400">clique sur l'encadré noir</strong> pour vérifier !
+            </p>
+          </div>
+
+          <!-- Boutons d'action rapide -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="revealAll()"
+              class="bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/40 font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5"
+            >
+              <span>👁️</span>
+              <span>Tout révéler</span>
+            </button>
+            <button
+              type="button"
+              onclick="hideAll()"
+              class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5"
+            >
+              <span>🙈</span>
+              <span>Tout cacher</span>
+            </button>
+            <button
+              type="button"
+              onclick="resetScore()"
+              class="bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 border border-rose-800/50 font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5"
+              title="Remettre le score à zéro"
+            >
+              <span>🔄</span>
+              <span>Réinitialiser</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Barre de progression visuelle -->
+        <div class="bg-slate-950/80 rounded-2xl p-4 border border-slate-800">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold mb-2">
+            <span class="text-slate-300" id="progress-text-revealed">👁️ 0 / 24 réponses consultées</span>
+            <span class="text-emerald-400" id="progress-text-mastered">✅ 0 / 24 questions retenues</span>
+          </div>
+          <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden">
+            <div id="progress-bar" class="bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-400 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Filtres par thème -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Thème :</span>
+          <button type="button" onclick="setFilter('all')" data-filter="all" class="filter-btn bg-blue-600 text-white border border-blue-500 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm transition">
+            🇫🇷 Tout (24)
+          </button>
+          <button type="button" onclick="setFilter('frise')" data-filter="frise" class="filter-btn bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition">
+            ⏳ Chronologie & Régimes (5)
+          </button>
+          <button type="button" onclick="setFilter('valeurs')" data-filter="valeurs" class="filter-btn bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition">
+            🗽 Symboles & Valeurs (5)
+          </button>
+          <button type="button" onclick="setFilter('iii')" data-filter="iii" class="filter-btn bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition">
+            🏫 IIIe République (4)
+          </button>
+          <button type="button" onclick="setFilter('v')" data-filter="v" class="filter-btn bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition">
+            🏛️ Ve République & Institutions (5)
+          </button>
+          <button type="button" onclick="setFilter('dates')" data-filter="dates" class="filter-btn bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition">
+            📅 Dates clés (5)
+          </button>
+        </div>
+      </div>
+
+      <!-- Liste dynamique des 24 cartes de questions -->
+      <div id="quiz-container" class="space-y-4"></div>
+
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================
+    // DONNÉES DES 24 QUESTIONS DU QUIZ D'HISTOIRE
+    // =========================================================
+    const questionsData = [
+      // --- THÈME 1 : CHRONOLOGIE & RÉGIMES (5 questions) ---
+      {
+        id: 1,
+        theme: 'frise',
+        themeLabel: '⏳ Chronologie & Régimes',
+        badgeColor: 'bg-blue-950 text-blue-300 border border-blue-800/60',
+        question: "Pourquoi la Révolution de 1789 est-elle considérée comme l'acte de naissance de la démocratie en France ?",
+        answer: "🔥 Parce qu'elle met fin à la monarchie absolue de droit divin et à l'Ancien Régime, abolit les privilèges et proclame la Déclaration des Droits de l'Homme et du Citoyen (les Français deviennent des citoyens)."
+      },
+      {
+        id: 2,
+        theme: 'frise',
+        themeLabel: '⏳ Chronologie & Régimes',
+        badgeColor: 'bg-blue-950 text-blue-300 border border-blue-800/60',
+        question: "Quelles sont les dates des 5 Républiques françaises dans l'ordre chronologique ?",
+        answer: "1. Ire République : 1792-1804 | 2. IIe République : 1848-1852 | 3. IIIe République : 1870-1940 | 4. IVe République : 1946-1958 | 5. Ve République : depuis 1958."
+      },
+      {
+        id: 3,
+        theme: 'frise',
+        themeLabel: '⏳ Chronologie & Régimes',
+        badgeColor: 'bg-blue-950 text-blue-300 border border-blue-800/60',
+        question: "Qui dirige le Premier Empire (1804-1815) et qui dirige le Second Empire (1852-1870) ?",
+        answer: "🦅 Premier Empire : Napoléon Bonaparte (Napoléon Ier) | Second Empire : Louis-Napoléon Bonaparte (Napoléon III)."
+      },
+      {
+        id: 4,
+        theme: 'frise',
+        themeLabel: '⏳ Chronologie & Régimes',
+        badgeColor: 'bg-blue-950 text-blue-300 border border-blue-800/60',
+        question: "Qu'est-ce que le régime de Vichy (1940-1944) et qui le dirige ?",
+        answer: "⚠️ C'est un régime autoritaire dirigé par le maréchal Pétain pendant l'Occupation allemande, qui remet en cause toutes les valeurs de la République jusqu'à la Libération en 1944."
+      },
+      {
+        id: 5,
+        theme: 'frise',
+        themeLabel: '⏳ Chronologie & Régimes',
+        badgeColor: 'bg-blue-950 text-blue-300 border border-blue-800/60',
+        question: "Que signifie le sigle GPRF et quelle est sa période ?",
+        answer: "🕊️ GPRF = Gouvernement Provisoire de la République Française (1944-1946). Il rétablit la démocratie après la Libération et accorde notamment le droit de vote aux femmes en 1944."
+      },
+
+      // --- THÈME 2 : SYMBOLES & VALEURS (5 questions) ---
+      {
+        id: 6,
+        theme: 'valeurs',
+        themeLabel: '🗽 Symboles & Valeurs',
+        badgeColor: 'bg-rose-950 text-rose-300 border border-rose-800/60',
+        question: "Quelle est la définition exacte d'un « principe » selon ton cours ?",
+        answer: "⚖️ Un principe est un fonctionnement commun qui permet à un groupe de vivre en société et d'appliquer certaines valeurs."
+      },
+      {
+        id: 7,
+        theme: 'valeurs',
+        themeLabel: '🗽 Symboles & Valeurs',
+        badgeColor: 'bg-rose-950 text-rose-300 border border-rose-800/60',
+        question: "Quelle est la différence entre une « valeur » et un « symbole » ?",
+        answer: "❤️ Une valeur est un idéal, un objectif commun qu'un peuple se donne à atteindre (ex. : Liberté, Égalité, Fraternité). 🎭 Un symbole est une représentation (image, objet, personnage) qui incarne la Nation."
+      },
+      {
+        id: 8,
+        theme: 'valeurs',
+        themeLabel: '🗽 Symboles & Valeurs',
+        badgeColor: 'bg-rose-950 text-rose-300 border border-rose-800/60',
+        question: "Quelles sont les trois valeurs de la République inscrites dans sa devise ?",
+        answer: "🇫🇷 « Liberté, Égalité, Fraternité » (elles sont le ciment de la Nation)."
+      },
+      {
+        id: 9,
+        theme: 'valeurs',
+        themeLabel: '🗽 Symboles & Valeurs',
+        badgeColor: 'bg-rose-950 text-rose-300 border border-rose-800/60',
+        question: "Quels sont les 4 principes de la République inscrits dans l'article 1er de la Constitution ?",
+        answer: "📜 « La République française est indivisible, laïque, démocratique et sociale. »"
+      },
+      {
+        id: 10,
+        theme: 'valeurs',
+        themeLabel: '🗽 Symboles & Valeurs',
+        badgeColor: 'bg-rose-950 text-rose-300 border border-rose-800/60',
+        question: "Cite les 7 symboles officiels de la République française vus en cours.",
+        answer: "🇫🇷 1. La devise | 2. Le drapeau tricolore | 3. La Marianne | 4. Le coq | 5. La Marseillaise | 6. La fête nationale (14 juillet) | 7. Le sceau."
+      },
+
+      // --- THÈME 3 : IIIe RÉPUBLIQUE & LOIS (4 questions) ---
+      {
+        id: 11,
+        theme: 'iii',
+        themeLabel: '🏫 IIIe République',
+        badgeColor: 'bg-emerald-950 text-emerald-300 border border-emerald-800/60',
+        question: "Dans quel contexte difficile la IIIe République est-elle proclamée en 1870 ?",
+        answer: "⚔️ En pleine guerre et défaite contre la Prusse en 1870, mettant fin au Second Empire de Napoléon III."
+      },
+      {
+        id: 12,
+        theme: 'iii',
+        themeLabel: '🏫 IIIe République',
+        badgeColor: 'bg-emerald-950 text-emerald-300 border border-emerald-800/60',
+        question: "Que garantit la loi du 29 juillet 1881 sous la IIIe République ?",
+        answer: "📰 Elle instaure la liberté de la presse (ainsi que la liberté de réunion), essentielle pour la démocratie."
+      },
+      {
+        id: 13,
+        theme: 'iii',
+        themeLabel: '🏫 IIIe République',
+        badgeColor: 'bg-emerald-950 text-emerald-300 border border-emerald-800/60',
+        question: "Quels sont les trois grands principes de l'école instaurés par la loi Jules Ferry du 28 mars 1882 ?",
+        answer: "🎒 L'école devient gratuite, laïque et obligatoire pour tous les enfants de 6 à 13 ans."
+      },
+      {
+        id: 14,
+        theme: 'iii',
+        themeLabel: '🏫 IIIe République',
+        badgeColor: 'bg-emerald-950 text-emerald-300 border border-emerald-800/60',
+        question: "Que met en place la loi de 1905 et quelle liberté garantit-elle ?",
+        answer: "🕊️ Elle établit la séparation de l'Église et de l'État, garantissant ainsi la liberté de conscience (chacun est libre de croire ou de ne pas croire)."
+      },
+
+      // --- THÈME 4 : Ve RÉPUBLIQUE & INSTITUTIONS (5 questions) ---
+      {
+        id: 15,
+        theme: 'v',
+        themeLabel: '🏛️ Ve République',
+        badgeColor: 'bg-indigo-950 text-indigo-300 border border-indigo-800/60',
+        question: "À quelle crise majeure fait suite la naissance de la Ve République en 1958 et qui est appelé au pouvoir ?",
+        answer: "🇩🇿 Elle fait suite à la crise de la guerre d'Algérie (depuis 1954) que les gouvernements instables de la IVe République n'arrivent pas à régler. On fait appel au Général de Gaulle (investi le 1er juin 1958)."
+      },
+      {
+        id: 16,
+        theme: 'v',
+        themeLabel: '🏛️ Ve République',
+        badgeColor: 'bg-indigo-950 text-indigo-300 border border-indigo-800/60',
+        question: "Comment est élu le Président de la République sous la Ve République et pour combien de temps ?",
+        answer: "🗳️ Il est élu au suffrage universel direct (depuis la réforme de 1962) pour 5 ans (quinquennat) depuis 2000 (7 ans / septennat auparavant)."
+      },
+      {
+        id: 17,
+        theme: 'v',
+        themeLabel: '🏛️ Ve République',
+        badgeColor: 'bg-indigo-950 text-indigo-300 border border-indigo-800/60',
+        question: "Cite au moins quatre pouvoirs importants du Président de la République sous la Ve République.",
+        answer: "👔 Il nomme le Premier ministre (et les ministres), préside le Conseil des ministres, est chef des armées, peut dissoudre l'Assemblée nationale, faire voter une loi par référendum, user du droit de grâce ou des pouvoirs exceptionnels (état d'urgence)."
+      },
+      {
+        id: 18,
+        theme: 'v',
+        themeLabel: '🏛️ Ve République',
+        badgeColor: 'bg-indigo-950 text-indigo-300 border border-indigo-800/60',
+        question: "Qui incarne le pouvoir législatif et comment sont élus les députés ?",
+        answer: "🏛️ Le pouvoir législatif est incarné par les députés et les sénateurs. L'Assemblée nationale compte 577 députés élus pour 5 ans au suffrage universel direct (élections législatives)."
+      },
+      {
+        id: 19,
+        theme: 'v',
+        themeLabel: '🏛️ Ve République',
+        badgeColor: 'bg-indigo-950 text-indigo-300 border border-indigo-800/60',
+        question: "Quels sont les rôles de l'Assemblée nationale et comment peut-elle renverser le gouvernement ?",
+        answer: "⚖️ Elle vote les lois, évalue les politiques publiques et contrôle le gouvernement. Elle peut renverser le gouvernement en votant une motion de censure."
+      },
+
+      // --- THÈME 5 : DATES CLÉS (5 questions) ---
+      {
+        id: 20,
+        theme: 'dates',
+        themeLabel: '📅 Dates clés',
+        badgeColor: 'bg-amber-950 text-amber-300 border border-amber-800/60',
+        question: "Que se passe-t-il en 1848 en France concernant le droit de vote ?",
+        answer: "🗳️ Adoption du suffrage universel masculin sous la IIe République (tous les hommes de plus de 21 ans peuvent voter)."
+      },
+      {
+        id: 21,
+        theme: 'dates',
+        themeLabel: '📅 Dates clés',
+        badgeColor: 'bg-amber-950 text-amber-300 border border-amber-800/60',
+        question: "À quelle date les congés payés sont-ils créés en France ?",
+        answer: "☀️ En 1936 (sous le Front populaire)."
+      },
+      {
+        id: 22,
+        theme: 'dates',
+        themeLabel: '📅 Dates clés',
+        badgeColor: 'bg-amber-950 text-amber-300 border border-amber-800/60',
+        question: "En quelle année les femmes obtiennent-elles le droit de vote en France ?",
+        answer: "👩 En 1944 (ordonnance du GPRF dirigé par le Général de Gaulle à la Libération)."
+      },
+      {
+        id: 23,
+        theme: 'dates',
+        themeLabel: '📅 Dates clés',
+        badgeColor: 'bg-amber-950 text-amber-300 border border-amber-800/60',
+        question: "Que s'est-il passé en 1940 dans l'histoire politique de la France ?",
+        answer: "⚠️ L'effondrement de la IIIe République face à l'Allemagne nazie et la mise en place du régime autoritaire de Vichy."
+      },
+      {
+        id: 24,
+        theme: 'dates',
+        themeLabel: '📅 Dates clés',
+        badgeColor: 'bg-amber-950 text-amber-300 border border-amber-800/60',
+        question: "Quelle est la différence entre les dates de 1958 et 1962 pour la Ve République ?",
+        answer: "📜 1958 : adoption de la Constitution de la Ve République | 🗳️ 1962 : instauration de l'élection du Président de la République au suffrage universel direct."
+      }
+    ];
+
+    // =========================================================
+    // ÉTAT DE L'APPLICATION & SAUVEGARDE LOCALE
+    // =========================================================
+    const STORAGE_KEY = 'revision_histoire_ve_rep_v2';
+    let currentFilter = 'all';
+    const revealedSet = new Set();
+    const masteredSet = new Set();
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.revealed)) {
+          parsed.revealed.forEach(id => revealedSet.add(id));
+        }
+        if (Array.isArray(parsed.mastered)) {
+          parsed.mastered.forEach(id => masteredSet.add(id));
+        }
+      } catch (e) {
+        // Ignore les erreurs de stockage privé
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            revealed: Array.from(revealedSet),
+            mastered: Array.from(masteredSet)
+          })
+        );
+      } catch (e) {
+        // Ignore les erreurs de stockage privé
+      }
+    }
+
+    // =========================================================
+    // NAVIGATION ENTRE LES ONGLETS
+    // =========================================================
+    function switchTab(tabName) {
+      const panelCours = document.getElementById('panel-cours');
+      const panelQuiz = document.getElementById('panel-quiz');
+      const btnCours = document.getElementById('tab-btn-cours');
+      const btnQuiz = document.getElementById('tab-btn-quiz');
+
+      const activeClass = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-blue-600 text-white shadow-lg shadow-blue-600/25 border border-blue-500';
+      const inactiveClass = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-slate-900/90 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700/80';
+
+      if (tabName === 'cours') {
+        panelCours.classList.remove('hidden');
+        panelQuiz.classList.add('hidden');
+        btnCours.className = activeClass;
+        btnCours.setAttribute('aria-selected', 'true');
+        btnQuiz.className = inactiveClass;
+        btnQuiz.setAttribute('aria-selected', 'false');
+      } else {
+        panelCours.classList.add('hidden');
+        panelQuiz.classList.remove('hidden');
+        btnQuiz.className = activeClass;
+        btnQuiz.setAttribute('aria-selected', 'true');
+        btnCours.className = inactiveClass;
+        btnCours.setAttribute('aria-selected', 'false');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================
+    // AFFICHAGE & INTERACTION DES CARTES DE QUIZ
+    // =========================================================
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const filtered = currentFilter === 'all'
+        ? questionsData
+        : questionsData.filter(q => q.theme === currentFilter);
+
+      filtered.forEach((item) => {
+        const isRevealed = revealedSet.has(item.id);
+        const isMastered = masteredSet.has(item.id);
+
+        const card = document.createElement('div');
+        card.className = `bg-slate-900/90 rounded-3xl p-5 sm:p-6 shadow-lg border transition-all ${
+          isMastered ? 'border-emerald-500/60 bg-emerald-950/10' : 'border-slate-800'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="bg-slate-800 text-slate-200 border border-slate-700 text-xs font-extrabold px-3 py-1 rounded-full">
+                Question ${item.id} / 24
+              </span>
+              <span class="${item.badgeColor} text-xs font-bold px-3 py-1 rounded-full">
+                ${item.themeLabel}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onclick="toggleMastered(${item.id})"
+              class="text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-xl transition flex items-center gap-1.5 border ${
+                isMastered
+                  ? 'bg-emerald-600 text-white border-emerald-500 shadow-md shadow-emerald-950/50'
+                  : 'bg-slate-950 hover:bg-emerald-950/50 text-slate-300 hover:text-emerald-300 border-slate-700 hover:border-emerald-700'
+              }"
+            >
+              <span>${isMastered ? '✅ Retenue !' : '⬜ J\'ai retenu ✅'}</span>
+            </button>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-bold text-slate-100 mb-4 leading-snug">
+            ❓ ${item.question}
+          </h3>
+
+          <!-- Encadré noir opaque cliquable pour révéler / cacher -->
+          <div
+            onclick="toggleSpoiler(${item.id})"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter' || event.key===' '){ event.preventDefault(); toggleSpoiler(${item.id}); }"
+            class="spoiler-box rounded-2xl p-4 sm:p-5 ${isRevealed ? 'spoiler-revealed' : 'spoiler-hidden'}"
+          >
+            ${
+              isRevealed
+                ? `<div class="flex items-start justify-between gap-3">
+                     <div>
+                       <div class="text-xs font-extrabold uppercase tracking-wider text-blue-400 mb-1">💡 Réponse :</div>
+                       <p class="text-sm sm:text-base font-medium text-slate-100 leading-relaxed">${item.answer}</p>
+                     </div>
+                     <span class="shrink-0 text-xs bg-slate-900/90 text-slate-300 border border-slate-700 px-2.5 py-1 rounded-lg font-medium hover:border-slate-500">
+                       🙈 Cacher
+                     </span>
+                   </div>`
+                : `<div class="flex items-center justify-center gap-2 py-1 text-center font-bold text-xs sm:text-sm tracking-wide">
+                     <span>⬛ Cliquer pour révéler la réponse 👁️</span>
+                   </div>`
+            }
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    function toggleSpoiler(id) {
+      if (revealedSet.has(id)) {
+        revealedSet.delete(id);
+      } else {
+        revealedSet.add(id);
+      }
+      saveProgress();
+      renderQuiz();
+    }
+
+    function toggleMastered(id) {
+      if (masteredSet.has(id)) {
+        masteredSet.delete(id);
+      } else {
+        masteredSet.add(id);
+        revealedSet.add(id);
+      }
+      saveProgress();
+      renderQuiz();
+    }
+
+    function revealAll() {
+      questionsData.forEach(q => revealedSet.add(q.id));
+      saveProgress();
+      renderQuiz();
+    }
+
+    function hideAll() {
+      revealedSet.clear();
+      saveProgress();
+      renderQuiz();
+    }
+
+    function resetScore() {
+      masteredSet.clear();
+      revealedSet.clear();
+      saveProgress();
+      renderQuiz();
+    }
+
+    function setFilter(theme) {
+      currentFilter = theme;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === theme) {
+          btn.className = 'filter-btn bg-blue-600 text-white border border-blue-500 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm transition';
+        } else {
+          btn.className = 'filter-btn bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition';
+        }
+      });
+      renderQuiz();
+    }
+
+    function updateProgress() {
+      const total = questionsData.length;
+      const revealedCount = revealedSet.size;
+      const masteredCount = masteredSet.size;
+
+      document.getElementById('progress-text-revealed').textContent = `👁️ ${revealedCount} / ${total} réponses consultées`;
+      document.getElementById('progress-text-mastered').textContent = `✅ ${masteredCount} / ${total} questions retenues`;
+      document.getElementById('header-score').textContent = `${masteredCount} / ${total} retenues ✅`;
+
+      const percent = Math.round((masteredCount / total) * 100);
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+    }
+
+    // Initialisation au chargement
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
